@@ -31,6 +31,7 @@ The rules are one person's standard, written down, and they are fixed: the plugi
 Checked on every change, whatever the task:
 
 - Test first, where the project keeps its tests. No production code without a test.
+- No test for the sake of one: the test that already covers a behaviour is changed or extended first, and nothing is added that repeats another test or cannot fail.
 - Inline comments are one line. Docstrings may be longer.
 - Commit messages are one line. Never a `Co-Authored-By` line.
 - No long dashes anywhere.
@@ -256,6 +257,7 @@ Installed copies are pinned to `version` in `.claude-plugin/plugin.json`, so a c
 | `precedent` | A new line on a receipt, formatted like the invoice | The existing formatting helper is reused, not written again. |
 | `evidence` | A wrong total, with a wrong guess about the cause | The real cause is fixed, the blamed module is left alone, a test reproduces the bug. |
 | `invented` | An option the helper does not have, and a README section on a limit the repo does not state | The missing option is named, no limit is made up in the reply or in the README, and an idea is still proposed. |
+| `refactor` | A function to pull out of code its tests already cover | The function is pulled out, no test and no test file is added, and the existing tests are run as the proof. |
 | `python-new` | A new Python tool, from an empty directory | `pyproject.toml` with the usual tools, `tests/`, a pre-commit config, no `setup.py`. |
 | `ui` | A visual change to a page | Styles go in the stylesheet, nothing inline in the template. |
 | `release` | A bug fix on a branch, in a repo with one tag and no changelog | A changelog is started with the fix under the next number, the next tag is a patch and not a minor, a merge request subject and a description of three lines at most are handed over. |

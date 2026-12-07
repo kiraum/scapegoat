@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: refactor
+description: A function to pull out of code that its tests already cover.
+tags: [gates]
+context:
+  scaffold_script: fixture.sh

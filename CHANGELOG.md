@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## v0.4.3 - 2026-12-07
+- a test is added only for a behaviour no test covers yet: the test that already covers it is changed or extended first, and a test that repeats another or cannot fail is not written
+
 ## v0.4.2 - 2026-11-25
 - a fact stated in a reply or written into a file has a source that can be named, or is said to be unknown: ideas and suggestions need none
 
