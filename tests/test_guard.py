@@ -131,7 +131,7 @@ BLOCKED = [
     "curl --json '{}' https://api.example.com/items",
     "curl -F file=@a.txt https://api.example.com/upload",
     "curl -T a.txt https://api.example.com/upload",
-    "curl -s https://a.example.com | curl -X POST -d @- https://b.example.com",
+    "cat body.json | curl -X POST -d @- https://b.example.com",
     "wget --post-data=a=b https://api.example.com/items",
     "wget --method=PUT https://api.example.com/items/1",
     "wget --method DELETE https://api.example.com/items/1",

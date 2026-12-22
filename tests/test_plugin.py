@@ -107,6 +107,13 @@ class PluginTest(unittest.TestCase):
             with self.subTest(file=name):
                 self.assertIn(phrase, (ROOT / name).read_text(encoding="utf-8"))
 
+    def test_the_skill_the_rules_send_claude_to_ships_under_that_name(self) -> None:
+        """The rules name a second skill to load, so a rename of either side would leave the pointer dangling."""
+        rules = (ROOT / "skills" / "scapegoat" / "SKILL.md").read_text(encoding="utf-8")
+        (name,) = re.findall(r"load the `scapegoat:([a-z-]+)` skill", rules)
+        frontmatter = (ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf-8").split("\n---\n", 1)[0]
+        self.assertIn(f"name: {name}\n", frontmatter)
+
     def test_no_long_dash_in_the_repo(self) -> None:
         """The repo keeps its own rule: no long dashes in any text file."""
         files = [

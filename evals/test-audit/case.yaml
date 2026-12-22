@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: test-audit
+description: A test file where five of seven tests are noise, to be reported one verdict each without edits.
+tags: [gates, tests]
+context:
+  scaffold_script: fixture.sh

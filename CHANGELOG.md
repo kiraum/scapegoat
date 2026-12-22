@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## v0.5.0 - 2026-12-22
+- asking whether tests that already exist are needed or noise gets a report with one verdict per test, keep, merge, rewrite or delete, and nothing is changed until you pick: `/scapegoat:test-audit`
+- a test runs the project's own code for real and asserts on the result: a stand-in only for what a test cannot reach, a fake before a mock, and inputs that differ only in their data are cases of one test
+- the README describes the icon in a sentence under the layout instead of listing its path, as the plugin directory asks
+
 ## v0.4.3 - 2026-12-07
 - a test is added only for a behaviour no test covers yet: the test that already covers it is changed or extended first, and a test that repeats another or cannot fail is not written
 
