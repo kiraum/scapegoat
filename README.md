@@ -268,7 +268,6 @@ Installed copies are pinned to `version` in `.claude-plugin/plugin.json`, so a c
 ```
 .claude-plugin/plugin.json        the plugin manifest
 .claude-plugin/marketplace.json   lets the repo be added as a marketplace
-.claude-plugin/icon.png           the icon, for a directory listing and the top of this page
 skills/scapegoat/SKILL.md         the rules
 hooks/hooks.json                  wires the hooks
 .github/workflows/tests.yml       runs the unit tests on push and pull request
@@ -281,3 +280,5 @@ evals/                            behaviour cases for claude plugin eval
 CHANGELOG.md                      what changed, per tag and unreleased
 LICENSE                           GNU AGPL v3
 ```
+
+The icon, for a directory listing and the top of this page, sits beside the manifest.

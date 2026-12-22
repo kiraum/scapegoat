@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## v0.4.4 - 2026-12-22
+- the README describes the icon in a sentence under the layout instead of listing its path, as the plugin directory asks
+
 ## v0.4.3 - 2026-12-07
 - a test is added only for a behaviour no test covers yet: the test that already covers it is changed or extended first, and a test that repeats another or cannot fail is not written
 
