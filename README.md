@@ -235,7 +235,6 @@ Questions and bug reports go to the [issue tracker](https://github.com/kiraum/sc
 ```bash
 python3 -m unittest discover -s tests
 claude plugin validate --strict .
-claude plugin eval . --scaffold --no-publish --allow-tools Edit Write Bash
 ```
 
 The tests use only the standard library, so there is nothing to install.
