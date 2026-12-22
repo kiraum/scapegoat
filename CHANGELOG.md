@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## v0.5.4 - 2026-12-23
+- the plugin's icon is back where it was in 0.5.1, at its original size: the directory refuses an update that changes it
+
 ## v0.5.3 - 2026-12-23
 - the README's development steps no longer give the command that runs the eval cases with the shell granted to other Claude sessions
 

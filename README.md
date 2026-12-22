@@ -2,7 +2,7 @@
 
 Consistent code for Claude. Blame the goat for the nitpicks.
 
-<p align="center"><img src="icon.png" alt="A black goat standing with arrows stuck in its sides" width="320"></p>
+<p align="center"><img src=".claude-plugin/icon.png" alt="A black goat standing with arrows stuck in its sides" width="320"></p>
 
 A Claude Code plugin that holds every change to one standard, in any project, so the same correction is never typed twice. It has five parts:
 
@@ -288,4 +288,4 @@ CHANGELOG.md                      what changed, per tag and unreleased
 LICENSE                           GNU AGPL v3
 ```
 
-The icon, for a directory listing and the top of this page, sits at the root.
+The icon, for a directory listing and the top of this page, sits beside the manifest.
