@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: lean-tests
+description: A new rule on an order flow whose mailer is passed in, so its tests need a fake, no mock and no patch.
+tags: [gates, tests]
+context:
+  scaffold_script: fixture.sh

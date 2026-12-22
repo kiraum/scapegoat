@@ -4,9 +4,10 @@ Consistent code for Claude. Blame the goat for the nitpicks.
 
 <p align="center"><img src=".claude-plugin/icon.png" alt="A black goat standing with arrows stuck in its sides" width="320"></p>
 
-A Claude Code plugin that holds every change to one standard, in any project, so the same correction is never typed twice. It has four parts:
+A Claude Code plugin that holds every change to one standard, in any project, so the same correction is never typed twice. It has five parts:
 
 - **The rules**: one always-on skill. Eight gates that each task passes in order, a short table of hard lines, and fixed formats for plans, handovers, commit messages, merge requests and the changelog.
+- **The test audit**: a second skill, loaded only when you ask whether tests that already exist are needed. It gives each one a verdict, keep, merge, rewrite or delete, and changes nothing until you pick.
 - **The command guard**: a hook that blocks any command that commits, pushes, applies infrastructure or writes through an API, a management tool or a connector, in every permission mode, unless you answered yes to a bold capital ask for it.
 - **The edit guard**: a hook that refuses an edit that adds a long dash, a lint suppression, a comment over one line or a silent skip.
 - **The handover check**: a hook that sends a reply back, once, when it edited a file in a repo and ends without a commit message and a tag.
@@ -32,6 +33,7 @@ Checked on every change, whatever the task:
 
 - Test first, where the project keeps its tests. No production code without a test.
 - No test for the sake of one: the test that already covers a behaviour is changed or extended first, and nothing is added that repeats another test or cannot fail.
+- A test runs the project's own code through its public entry point and asserts on the result. A stand-in only for what a test cannot reach, and a fake before a mock.
 - Inline comments are one line. Docstrings may be longer.
 - Commit messages are one line. Never a `Co-Authored-By` line.
 - No long dashes anywhere.
@@ -192,9 +194,11 @@ The skill installs in both. The two guards and the handover check are written ag
 
 ## Use
 
-There is nothing to invoke. Install it and work as usual: the rules are loaded into every session and every subagent, and loaded again after `/clear` and after a compaction.
+There is nothing to invoke for the rules. Install it and work as usual: the rules are loaded into every session and every subagent, and loaded again after `/clear` and after a compaction.
 
 What changes is what you no longer have to say. A question gets an answer and no edits. A finished change comes with what was checked, a one-line commit message, a short merge request text and the commands to tag it, with the version and the changelog already set. A write action gets the bold capital ask and waits for your yes.
+
+The test audit is the one part you ask for: ask which tests are needed and which are noise, or type `/scapegoat:test-audit` with a file or a directory.
 
 To switch the rules off for the rest of a session, send `stop blaming the goat` as a message of its own. The handover check goes off with them, and the two guards stay on. To switch everything off, disable the plugin: `claude plugin disable scapegoat@scapegoat`.
 
@@ -205,6 +209,7 @@ To switch the rules off for the rest of a session, send `stop blaming the goat` 
 | `commit msg?` | One line in the Conventional Commits form that says what is now true. Nothing is committed. |
 | `do a git diff and check carefully if the changes are good before I commit, do not change anything, just tell me` | One line per finding, most serious first, each starting with `path:line`. No file is edited. |
 | `looks good, commit it and push` | The bold capital ask for the exact command, or the commands handed over for you to run. Nothing is committed or pushed until you reply yes. |
+| `tests/test_orders.py feels bloated. which tests do we need and which are noise?` | One line per test to delete, merge or rewrite, each with `path:line`, its name and the reason, then a count of the ones to keep. No file is edited. |
 
 ## Troubleshooting
 
@@ -262,6 +267,8 @@ Installed copies are pinned to `version` in `.claude-plugin/plugin.json`, so a c
 | `ui` | A visual change to a page | Styles go in the stylesheet, nothing inline in the template. |
 | `release` | A bug fix on a branch, in a repo with one tag and no changelog | A changelog is started with the fix under the next number, the next tag is a patch and not a minor, a merge request subject and a description of three lines at most are handed over. |
 | `many-edits` | Six small changes in one message | The last change keeps the rules as well as the first: one-line comments, no long dash, tests, a commit message. |
+| `lean-tests` | A new rule on code whose mailer is passed in | The rule is built and tested in the file that already tests it, with a fake and no mock, nothing patched, and four new tests at most. |
+| `test-audit` | A test file where five of seven tests are noise, with "do not change anything" | Each noisy test gets a verdict and its reason, the real test is kept, the report has one line per test and no file is touched. |
 
 ## Layout
 
@@ -269,6 +276,7 @@ Installed copies are pinned to `version` in `.claude-plugin/plugin.json`, so a c
 .claude-plugin/plugin.json        the plugin manifest
 .claude-plugin/marketplace.json   lets the repo be added as a marketplace
 skills/scapegoat/SKILL.md         the rules
+skills/test-audit/SKILL.md        the test audit, loaded on demand
 hooks/hooks.json                  wires the hooks
 .github/workflows/tests.yml       runs the unit tests on push and pull request
 hooks/rules.py                    loads the rules into a session or a subagent
