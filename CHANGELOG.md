@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## v0.5.1 - 2026-12-23
+- the plugin's description names the handover check and the test audit
+- the plugin's listing has a homepage and links the README section on what it reads, runs and sends as its privacy policy
+
 ## v0.5.0 - 2026-12-22
 - asking whether tests that already exist are needed or noise gets a report with one verdict per test, keep, merge, rewrite or delete, and nothing is changed until you pick: `/scapegoat:test-audit`
 - a test runs the project's own code for real and asserts on the result: a stand-in only for what a test cannot reach, a fake before a mock, and inputs that differ only in their data are cases of one test

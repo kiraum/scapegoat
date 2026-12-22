@@ -123,7 +123,7 @@ What it cannot see: a file changed through a shell command, an edit made by a su
 
 ## What it reads, runs and sends
 
-Everything happens on your machine. The plugin sends nothing, fetches nothing, stores nothing and collects no data, so there is no privacy policy to link.
+Everything happens on your machine. The plugin sends nothing, fetches nothing, stores nothing and collects no data, so this section is all the privacy policy there is, and the directory listing links to it.
 
 | Hook | When | Reads | Runs |
 |---|---|---|---|

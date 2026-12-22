@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "scapegoat",
-      "description": "Eight gates every task passes, hard lines such as test first and nothing silent, a guard that blocks commits, pushes, terraform apply and remote writes until you type yes, and a guard that refuses edits that cross a line, so the same nitpick is never said twice.",
+      "description": "Eight gates every task passes, hard lines such as test first and nothing silent, a guard that blocks commits, pushes, terraform apply and remote writes until you type yes, a guard that refuses edits that cross a line, a check that no change ends without a commit message and a tag, and an audit that says which tests are noise, so the same nitpick is never said twice.",
       "source": "./",
       "category": "productivity"
     }
