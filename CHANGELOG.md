@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## v0.5.2 - 2026-12-23
+- the plugin's icon moved to the root of the plugin and is now 512 pixels square
+
 ## v0.5.1 - 2026-12-23
 - the plugin's description names the handover check and the test audit
 - the plugin's listing has a homepage and links the README section on what it reads, runs and sends as its privacy policy
